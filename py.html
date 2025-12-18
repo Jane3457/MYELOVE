@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pare de Errar Agora – MYELOVE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="E-book prático para adolescentes que querem aprender a conquistar uma garota evitando os erros mais comuns." />
+
+  <style>
+    :root {
+      --azul: #0C2D48;
+      --amarelo: #FFB800;
+      --branco: #FFFFFF;
+      --cinza: #F5F5F5;
+      --texto: #222222;
+      --vermelho: #ff1744;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--cinza);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: #000;
+      color: var(--branco);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Logo MYELOVE: coração + livro em CSS */
+    .logo-icon {
+      position: relative;
+      width: 26px;
+      height: 24px;
+    }
+
+    .logo-icon::before,
+    .logo-icon::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 22px;
+      border-radius: 14px 14px 0 14px;
+      border: 2px solid var(--branco);
+      border-right: none;
+      top: 1px;
+      left: 5px;
+      transform: rotate(-45deg);
+    }
+
+    .logo-icon::after {
+      left: 9px;
+      transform: rotate(45deg);
+      border-radius: 14px 14px 14px 0;
+      border-left: none;
+    }
+
+    /* “Livro” saindo do coração */
+    .logo-book {
+      position: absolute;
+      right: -3px;
+      bottom: -1px;
+      width: 14px;
+      height: 16px;
+      border-radius: 2px;
+      border: 2px solid var(--branco);
+      background: #000;
+    }
+
+    .nav-cta {
+      padding: 8px 18px;
+      background: var(--amarelo);
+      color: #000;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-cta span.cart {
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 32px;
+      align-items: center;
+      margin-top: 16px;
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+      color: var(--azul);
+    }
+
+    .hero p.subtitle {
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-list {
+      margin: 12px 0 16px;
+      padding-left: 18px;
+    }
+
+    .price-box {
+      display: inline-block;
+      background: var(--azul);
+      color: var(--branco);
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .price-main {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .price-sub {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .cta-primary {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--vermelho);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-secondary {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .hero-img {
+      background: #000;
+      color: var(--branco);
+      border-radius: 18px;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .ebook-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      opacity: 0.8;
+    }
+
+    .ebook-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .ebook-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .badge-pages {
+      font-size: 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--branco);
+      padding: 4px 10px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--azul);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--branco);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e5f0ff;
+      color: var(--azul);
+      margin-bottom: 6px;
+    }
+
+    .benefits-list li {
+      margin-bottom: 6px;
+    }
+
+    .about {
+      background: var(--branco);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+    }
+
+    .faq-item {
+      margin-bottom: 12px;
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .footer-cta {
+      text-align: center;
+      padding: 26px 12px 0;
+      border-top: 1px solid #ddd;
+    }
+
+    .footer-cta p {
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-icon">
+        <div class="logo-book"></div>
+      </div>
+      <span>MYELOVE</span>
+    </div>
+
+    <!-- CTA topo com ícone de carrinho e link Hotmart -->
+    <a href="https://pay.hotmart.com/C103381959N" target="_blank" rel="noopener noreferrer">
+      <button class="nav-cta">
+        <span class="cart">🛒</span>
+        <span>Comprar agora</span>
+      </button>
+    </a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1>Pare de Errar Agora: Guia Prático para Conquistar Uma Garota</h1>
+        <p class="subtitle">
+          Descubra os erros que afastam qualquer garota — e como evitá-los antes que seja tarde.
+          Conteúdo direto, pensado para adolescentes entre 14 e 17 anos.
+        </p>
+
+        <ul class="hero-list">
+          <li>Aprenda o que mais afasta uma garota.</li>
+          <li>Evite atitudes desesperadas, forçadas ou desrespeitosas.</li>
+          <li>Ganhe confiança, maturidade e postura de verdade.</li>
+        </ul>
+
+        <div class="price-box" id="comprar">
+          <div class="price-main">R$ 11,90</div>
+          <div class="price-sub">
+            Pagamento via Pix, cartão ou boleto<br />
+            Acesso imediato ao PDF após a confirmação.
+          </div>
+        </div>
+
+        <br />
+
+        <!-- Botão principal com link Hotmart -->
+        <a href="https://pay.hotmart.com/C103381959N" target="_blank" rel="noopener noreferrer">
+          <button class="cta-primary">
+            Quero garantir meu e-book agora
+          </button>
+        </a>
+        <a href="#faq" class="cta-secondary">Ver dúvidas frequentes</a>
+      </div>
+
+      <aside class="hero-img">
+        <span class="ebook-tag">E-book • PDF</span>
+        <div>
+          <div class="ebook-title">
+            Pare de Errar Agora: O Guia Prático Para Conquistar Uma Garota Sem Passar Vergonha
+          </div>
+          <div class="ebook-subtitle">
+            Um guia direto, sincero e prático para quem está começando
+            e quer parar de afastar as garotas sem perceber.
+          </div>
+        </div>
+        <span class="badge-pages">12 páginas • Leitura rápida</span>
+      </aside>
+    </section>
+
+    <!-- PARA QUEM É / PROBLEMA -->
+    <section>
+      <h2>Para quem é este e-book?</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill">Público-alvo</span>
+          <h3>Adolescentes que querem aprender do jeito certo</h3>
+          <p>
+            Este e-book foi feito para adolescentes entre <strong>14 e 17 anos</strong>
+            que querem conquistar uma garota, mas vivem cheios de dúvidas,
+            inseguranças e medo de passar vergonha.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill">Problema que resolve</span>
+          <h3>Você pode estar afastando as garotas sem perceber</h3>
+          <p>
+            A maioria dos meninos erra por falta de noção social: mandam
+            mensagem demais, forçam situações, brincam de forma desrespeitosa
+            e depois não entendem por que nada dá certo. Esse e-book mostra
+            exatamente o que <strong>não fazer</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section>
+      <h2>O que você vai aprender</h2>
+      <div class="grid-2 benefits-list">
+        <div class="card">
+          <h3>Principais benefícios</h3>
+          <ul>
+            <li>Identificar os comportamentos que mais afastam as garotas.</li>
+            <li>Entender a diferença entre confiança e arrogância.</li>
+            <li>Evitar atitudes desesperadas, pegajosas e forçadas.</li>
+            <li>Agir com respeito, calma e autenticidade.</li>
+            <li>Desenvolver maturidade emocional e postura.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Por que este e-book é diferente?</h3>
+          <ul>
+            <li>Linguagem simples, direta e realista.</li>
+            <li>Focado na vida real de adolescentes, sem teorias complicadas.</li>
+            <li>Zero enrolação: só o que você realmente precisa saber.</li>
+            <li>Ideal para quem está começando do zero.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE O AUTOR / SOBRE NÓS -->
+    <section>
+      <h2>Quem está por trás da MYELOVE?</h2>
+      <div class="about">
+        <p>
+          Somos uma família que acredita que conhecimento pode virar oportunidade.
+          Tudo começou comigo, um estudante do Ensino Médio que ama Programação
+          e decidiu criar e-books para aprender, crescer e, claro, ganhar uma graninha com isso.
+          Meu irmão, que também estuda comigo e curte tecnologia, entrou na ideia.
+          Depois, nosso irmão mais velho, que está cursando Engenharia e já manda bem
+          em Programação, começou a ajudar com as partes mais técnicas. E para completar,
+          temos o suporte do nosso pai, um engenheiro-chefe experiente, que sempre nos orienta
+          e garante que tudo saia com qualidade.
+        </p>
+        <p style="margin-top:8px;">
+          Aqui na <strong>MYELOVE</strong>, usamos o que estamos aprendendo na escola,
+          na faculdade e na vida para criar e-books práticos, objetivos e que realmente
+          fazem diferença no dia a dia.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROVA SOCIAL -->
+    <section>
+      <h2>O que leitores estão dizendo</h2>
+      <div class="grid-2">
+        <div class="card">
+          <p>
+            “Eu não fazia ideia de que algumas coisas que eu achava ‘normais’
+            estavam afastando as meninas. Depois que li o e-book, mudei minha
+            postura e já sinto a diferença nas conversas.”
+          </p>
+          <p><strong>— João, 16 anos</strong></p>
+        </div>
+        <div class="card">
+          <p>
+            “É direto, sem papo furado. Em uma tarde li tudo e entendi exatamente
+            onde eu tava errando. Recomendo demais pra quem se sente perdido.”
+          </p>
+          <p><strong>— Rafael, 15 anos</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2>Perguntas frequentes</h2>
+      <div class="faq-item">
+        <strong>Como vou receber o e-book?</strong>
+        <span>Após a confirmação do pagamento, você recebe um link para download do arquivo em PDF, que pode ser lido no celular, tablet ou computador.</span>
+      </div>
+      <div class="faq-item">
+        <strong>O conteúdo é difícil de entender?</strong>
+        <span>Não. Usamos uma linguagem simples, direta e pensada para adolescentes. A ideia é facilitar sua vida, não complicar.</span>
+      </div>
+      <div class="faq-item">
+        <strong>Serve para qualquer idade?</strong>
+        <span>O foco é em quem tem entre 14 e 17 anos, mas qualquer pessoa que esteja começando pode aproveitar os conceitos.</span>
+      </div>
+      <div class="faq-item">
+        <strong>É um curso?</strong>
+        <span>Não, é um e-book em PDF com conteúdo prático, organizado em seções fáceis de ler e revisar.</span>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="footer-cta">
+      <p>
+        Se você está cansado de não entender o que está fazendo de errado
+        e quer finalmente começar a agir com mais segurança,
+        esse e-book é o seu próximo passo.
+      </p>
+      <a href="https://pay.hotmart.com/C103381959N" target="_blank" rel="noopener noreferrer">
+        <button class="cta-primary">
+          Quero garantir meu e-book agora
+        </button>
+      </a>
+      <p style="margin-top:8px; font-size:0.85rem;">
+        Pagamento seguro • Acesso imediato • Conteúdo em PDF
+      </p>
+    </section>
+
+    <footer>
+      © <span id="year"></span> MYELOVE – Todos os direitos reservados.
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
